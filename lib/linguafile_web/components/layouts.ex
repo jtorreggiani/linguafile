@@ -35,40 +35,45 @@ defmodule LinguafileWeb.Layouts do
 
   def app(assigns) do
     ~H"""
-    <header class="navbar px-4 sm:px-6 lg:px-8">
-      <div class="flex-1">
-        <a href="/" class="flex-1 flex w-fit items-center gap-2">
-          <img src={~p"/images/logo.svg"} width="36" />
-          <span class="text-sm font-semibold">v{Application.spec(:phoenix, :vsn)}</span>
-        </a>
-      </div>
-      <div class="flex-none">
-        <ul class="flex flex-column px-1 space-x-4 items-center">
-          <li>
-            <a href="https://phoenixframework.org/" class="btn btn-ghost">Website</a>
-          </li>
-          <li>
-            <a href="https://github.com/phoenixframework/phoenix" class="btn btn-ghost">GitHub</a>
-          </li>
-          <li>
-            <.theme_toggle />
-          </li>
-          <li>
-            <a href="https://hexdocs.pm/phoenix/overview.html" class="btn btn-primary">
-              Get Started <span aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-        </ul>
+    <header class="px-4 sm:px-6 lg:px-8 border-b border-base-300 bg-base-100">
+      <div class="mx-auto max-w-5xl flex items-center justify-between py-3">
+        <div class="flex items-center gap-6">
+          <a href="/" class="text-lg font-bold tracking-tight text-base-content">Linguafile</a>
+          <nav aria-label="Main navigation" class="hidden sm:flex gap-1 text-sm">
+            <.nav_link href="/">Search</.nav_link>
+            <.nav_link href="/entries">Entries</.nav_link>
+            <.nav_link href="/phrases">Phrases</.nav_link>
+            <.nav_link href="/groups">Groups</.nav_link>
+            <.nav_link href="/grammar">Grammar</.nav_link>
+            <.nav_link href="/review">Review</.nav_link>
+            <.nav_link href="/dashboard">Dashboard</.nav_link>
+          </nav>
+        </div>
+        <.theme_toggle />
       </div>
     </header>
 
-    <main class="px-4 py-20 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl space-y-4">
+    <main class="px-4 py-10 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-5xl">
         {render_slot(@inner_block)}
       </div>
     </main>
 
     <.flash_group flash={@flash} />
+    """
+  end
+
+  attr :href, :string, required: true
+  slot :inner_block, required: true
+
+  defp nav_link(assigns) do
+    ~H"""
+    <a
+      href={@href}
+      class="px-3 py-1.5 rounded-md text-base-content/70 hover:text-base-content hover:bg-base-200 transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-base-content"
+    >
+      {render_slot(@inner_block)}
+    </a>
     """
   end
 

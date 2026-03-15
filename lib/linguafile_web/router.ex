@@ -17,7 +17,26 @@ defmodule LinguafileWeb.Router do
   scope "/", LinguafileWeb do
     pipe_through :browser
 
-    get "/", PageController, :home
+    live "/", SearchLive
+    live "/entries", EntryLive.Index, :index
+    live "/entries/new", EntryLive.Edit, :new
+    live "/entries/:id", EntryLive.Show, :show
+    live "/entries/:id/edit", EntryLive.Edit, :edit
+    live "/phrases", PhraseLive.Index, :index
+    live "/phrases/new", PhraseLive.Edit, :new
+    live "/phrases/:id", PhraseLive.Show, :show
+    live "/phrases/:id/edit", PhraseLive.Edit, :edit
+    live "/groups", ReviewGroupLive.Index, :index
+    live "/groups/new", ReviewGroupLive.Edit, :new
+    live "/groups/:id", ReviewGroupLive.Show, :show
+    live "/groups/:id/edit", ReviewGroupLive.Edit, :edit
+    live "/grammar", GrammarRuleLive.Index, :index
+    live "/grammar/new", GrammarRuleLive.Edit, :new
+    live "/grammar/:id", GrammarRuleLive.Show, :show
+    live "/grammar/:id/edit", GrammarRuleLive.Edit, :edit
+    live "/review", FlashcardLive
+    live "/review/:group_id", FlashcardLive
+    live "/dashboard", DashboardLive
   end
 
   # Other scopes may use custom stacks.
