@@ -71,7 +71,7 @@ The schema is language-agnostic. Words are stored as `lexical_entries` with a `l
 
 ### Seed Data
 
-`priv/repo/seeds.exs` imports from JSON files in `learn/humanities/languages/italian/`:
+`priv/repo/seeds.exs` imports from JSON files in `priv/data/`:
 
 - `top-10000-italian-words.json` — 10k Italian entries with frequency ranks
 - `top-10000-english-words.json` — 10k English entries with frequency ranks

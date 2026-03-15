@@ -2,10 +2,10 @@ import Ecto.Query
 alias Linguafile.Repo
 alias Linguafile.Vocabulary.{LexicalEntry, Translation, Cognate}
 
-italian_dir = Path.expand("../../../italian", __DIR__)
+data_dir = Path.expand("../data", __DIR__)
 
 # --- Import top 10000 Italian words ---
-italian_words_path = Path.join(italian_dir, "top-10000-italian-words.json")
+italian_words_path = Path.join(data_dir, "top-10000-italian-words.json")
 
 if File.exists?(italian_words_path) do
   IO.puts("Importing Italian words...")
@@ -25,7 +25,7 @@ if File.exists?(italian_words_path) do
 end
 
 # --- Import top 10000 English words ---
-english_words_path = Path.join(italian_dir, "top-10000-english-words.json")
+english_words_path = Path.join(data_dir, "top-10000-english-words.json")
 
 if File.exists?(english_words_path) do
   IO.puts("Importing English words...")
@@ -45,7 +45,7 @@ if File.exists?(english_words_path) do
 end
 
 # --- Import unique Italian words (no English cognate match) ---
-unique_italian_path = Path.join(italian_dir, "unique_italian.json")
+unique_italian_path = Path.join(data_dir, "unique_italian.json")
 
 if File.exists?(unique_italian_path) do
   IO.puts("Importing unique Italian words...")
@@ -65,7 +65,7 @@ if File.exists?(unique_italian_path) do
 end
 
 # --- Import cognate classifications (creates translations + cognates) ---
-cognates_path = Path.join(italian_dir, "cognate_classifications.json")
+cognates_path = Path.join(data_dir, "cognate_classifications.json")
 
 if File.exists?(cognates_path) do
   IO.puts("Importing cognate classifications...")
